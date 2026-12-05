@@ -1,0 +1,323 @@
+:root {
+    --blue: #13296b;
+    --blue-deep: #0b1840;
+    --gold: #c9a227;
+    --paper: #f7f5ee;
+    --ink: #16203f;
+    --line: #d9d4c3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    font-family: "Cairo", Tahoma, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8
+}
+
+a {
+    color: inherit
+}
+
+/* الهيدر */
+.top {
+    position:sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    padding: .7rem 5%;
+    background: var(--blue);
+    color: #fff;
+    border-bottom: 3px solid var(--gold)
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-decoration: none
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-family: Georgia, serif
+}
+
+nav {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 600
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--gold)
+}
+
+/* الهيرو */
+.hero {
+    padding: 6rem 5% 5rem;
+    text-align:center;
+    color: #fff;
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 8px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 8px),
+        var(--blue-deep)
+}
+
+.hero h1 {
+    font-size: clamp(1.9rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.4;
+    max-width: 20ch;
+    margin: 0 auto 1rem
+}
+
+.hero p {
+    max-width: 55ch;
+    margin: 0 auto 2rem;
+    opacity: .9;
+    font-size: 1.1rem
+}
+
+.btn {
+    display: inline-block;
+    padding: .7rem 2rem;
+    background: var(--gold);
+    color: var(--blue-deep);
+    border: 0;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer
+}
+
+.btn:hover {
+    background: #dcb835
+}
+
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px
+}
+
+/* الأقسام */
+section:not(.hero) {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 4rem 5%
+}
+
+h2 {
+    font-size: 1.7rem;
+    color: var(--blue);
+    margin-bottom: 1.5rem;
+    padding-right: .8rem;
+    border-right: 5px solid var(--gold)
+}
+
+/* الكروت وعينات القماش */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden
+}
+
+.card h3 {
+    padding: 1rem 1rem 0;
+    color: var(--blue)
+}
+
+.card p {
+    padding: 0 1rem 1.2rem
+}
+
+.swatch {
+    height: 150px
+}
+
+.linen {
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .35) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 5px), #b9a98a
+}
+
+.velvet {
+    background: radial-gradient(ellipse at 30% 25%, #3e56b8 0, #13296b 45%, #0a1646 100%)
+}
+
+.floral {
+    background:
+        radial-gradient(circle, #e8a0a8 0 9px, transparent 10px) 0 0/48px 48px,
+        radial-gradient(circle, #f5d7a1 0 6px, transparent 7px) 24px 24px/48px 48px, #6f8f6a
+}
+
+/* الجدول */
+.table-wrap {
+    overflow-x: auto
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff
+}
+
+th,
+td {
+    padding: .8rem 1rem;
+    text-align: right;
+    border-bottom: 1px solid var(--line)
+}
+
+th {
+    background: var(--blue);
+    color: #fff
+}
+
+tbody tr:nth-child(even) {
+    background: #faf8f0
+}
+
+/* الفورم */
+form {
+    display: grid;
+    gap: .4rem;
+    max-width: 520px
+}
+
+label {
+    font-weight: 600;
+    margin-top: .6rem
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: .6rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: inherit;
+    background: #fff
+}
+
+form .btn {
+    margin-top: 1rem;
+    justify-self: start
+}
+
+/* التواصل والفوتر */
+address {
+    font-style: normal;
+    font-size: 1.1rem
+}
+
+footer {
+    background: var(--blue-deep);
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 3px solid var(--gold)
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+}
+/* ===== إضافات الصفحات المتعددة وزرار الواتساب ===== */
+nav a.active {
+    color: var(--gold)
+}
+
+.page-title {
+    padding: 3rem 5% 2.5rem;
+    text-align: center;
+    color: #fff;
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 8px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 8px),
+        var(--blue-deep)
+}
+
+.page-title h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800
+}
+
+.center {
+    text-align: center;
+    margin-top: 2rem
+}
+
+.btn-wa {
+    background: #25d366;
+    color: #fff
+}
+
+.btn-wa:hover {
+    background: #1fb857
+}
+
+.wa-float {
+    position: fixed;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    z-index: 10;
+    padding: .7rem 1.2rem;
+    border-radius: 999px;
+    background: #25d366;
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .3)
+}
+
+.wa-float:hover {
+    background: #1fb857
+}
+
+.form-note {
+    font-size: .9rem;
+    opacity: .75;
+    margin-top: .4rem
+}

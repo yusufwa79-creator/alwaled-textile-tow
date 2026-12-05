@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>اطلب كارتة وتواصل معنا | الوليد للأقمشة</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="top">
+        <a class="brand" href="index.html"><span class="logo">W</span> الوليد للأقمشة</a>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="products.html">الأقمشة والأنواع</a>
+            <a href="contact.html" class="active">اطلب كارتة / تواصل</a>
+        </nav>
+    </header>
+
+
+    <main>
+        <div class="page-title"><h1>اطلب كارتة وتواصل معنا</h1></div>
+
+        <section id="order">
+            <h2>اطلب كارتة الأقمشة</h2>
+            <form id="orderForm">
+                <label for="name">الاسم</label>
+                <input id="name" name="name" type="text" required />
+
+                <label for="phone">رقم الموبايل</label>
+                <input id="phone" name="phone" type="tel" required />
+
+                <label for="role">أنت</label>
+                <select id="role" name="role">
+                    <option>صاحب معرض أثاث</option>
+                    <option>صاحب ورشة</option>
+                    <option>منجد</option>
+                </select>
+
+                <label for="line">الخط المطلوب</label>
+                <select id="line" name="line">
+                    <option>كتان</option>
+                    <option>قطيفة</option>
+                    <option>مشجرات</option>
+                </select>
+
+                <label for="notes">ملاحظات</label>
+                <textarea id="notes" name="notes" rows="4"></textarea>
+
+                <button class="btn btn-wa" type="submit">ابعت الطلب على واتساب</button>
+                <p class="form-note">هيفتحلك واتساب برسالة جاهزة بالبيانات اللي كتبتها، وتضغط إرسال.</p>
+            </form>
+        </section>
+
+        <section id="contact">
+            <h2>تواصل معنا</h2>
+            <address>
+                <p>التوفيقية، كفر سعد، دمياط، الطريق الرئيسي</p>
+                <p><a href="tel:01012784036">01012784036</a></p>
+                <p><a href="tel:01028462738">01028462738</a></p>
+            </address>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById("orderForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var f = e.target;
+            var msg =
+                "السلام عليكم، عايز كارتة أقمشة" + "\n" +
+                "الاسم: " + f.name.value + "\n" +
+                "الموبايل: " + f.phone.value + "\n" +
+                "أنا: " + f.role.value + "\n" +
+                "الخط المطلوب: " + f.line.value;
+            if (f.notes.value.trim()) {
+                msg += "\n" + "ملاحظات: " + f.notes.value.trim();
+            }
+            window.open("https://wa.me/201012784036?text=" + encodeURIComponent(msg), "_blank");
+        });
+    </script>
+
+    <a class="wa-float" href="https://wa.me/201012784036?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A3%D9%82%D9%85%D8%B4%D8%A9" target="_blank" rel="noopener">واتساب</a>
+
+    <footer>
+        <p>ALWALIED TEXTILE &copy; 2026 - الوليد للأقمشة</p>
+    </footer>
+</body>
+
+</html>
